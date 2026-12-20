@@ -12,7 +12,7 @@ function escapeHtml(text: string): string {
 }
 
 function textToHtml(text: string): string {
-  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#2a0817">${escapeHtml(text).replace(/\n/g, '<br/>')}</div>`;
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#292329">${escapeHtml(text).replace(/\n/g, '<br/>')}</div>`;
 }
 
 function onlyDigits(value: string | null | undefined): string {

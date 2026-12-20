@@ -104,7 +104,7 @@ export async function Footer() {
                   <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-rosegold" />
                   <span>
                     WhatsApp
-                    <span className="block text-xs text-blush/60">{formatPhoneBr(whatsappDigits)}</span>
+                    <span className="block text-xs text-blush/70">{formatPhoneBr(whatsappDigits)}</span>
                   </span>
                 </a>
               </li>
@@ -123,7 +123,7 @@ export async function Footer() {
                 <span>{settings.address_text}</span>
               </li>
             )}
-            <li className="pt-1 text-xs leading-relaxed text-blush/60">
+            <li className="pt-1 text-xs leading-relaxed text-blush/70">
               Atendimento online e discreto. Não envie dados sensíveis pelo WhatsApp.
             </li>
           </ul>
@@ -131,7 +131,7 @@ export async function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-center text-[11px] text-blush/55 md:flex-row md:text-left">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-center text-[11px] text-blush/65 md:flex-row md:text-left">
           <p>
             © {year} {settings.store_name} {settings.tagline}. Todos os direitos reservados.
             {settings.cnpj ? ` CNPJ ${settings.cnpj}.` : ''}

@@ -468,7 +468,7 @@ export function CheckoutClient({ defaults, settings, whatsapp }: CheckoutClientP
                 disabled={s.n >= step}
                 className={cn(
                   'flex w-full flex-col items-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition sm:flex-row sm:justify-center sm:gap-2.5 sm:px-4',
-                  current && 'border-wine-800 bg-wine-800 text-white shadow-soft',
+                  current && 'border-wine-700 bg-wine-700 text-white shadow-soft',
                   done && 'border-emerald-200 bg-emerald-50 text-emerald-800',
                   !current && !done && 'border-wine-900/10 bg-white/70 text-ink-muted',
                 )}

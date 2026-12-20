@@ -6,27 +6,27 @@ const config: Config = {
     extend: {
       colors: {
         wine: {
-          50: '#fbf3f5',
-          100: '#f7e6ea',
-          200: '#efc9d2',
-          300: '#e2a1b0',
-          400: '#cf6f88',
-          500: '#b24664',
-          600: '#962f4f',
-          700: '#7a1f41',
-          800: '#5e1532',
-          900: '#431026',
-          950: '#2a0817',
+          50: '#fdf0f6',
+          100: '#fad6e5',
+          200: '#f7b7d2',
+          300: '#f392bf',
+          400: '#f062a5',
+          500: '#e83e8c',
+          600: '#cc2d74',
+          700: '#c72c70',
+          800: '#b3245f',
+          900: '#3b1c2b',
+          950: '#24131d',
         },
         ink: {
-          DEFAULT: '#171114',
-          soft: '#3a2e33',
-          muted: '#6f6267',
+          DEFAULT: '#292329',
+          soft: '#4b3f46',
+          muted: '#6f636a',
         },
-        blush: '#f6e7e9',
-        cream: '#fbf7f4',
-        sand: '#f1e8e1',
-        rosegold: '#c9939c',
+        blush: '#fce4ec',
+        cream: '#f5f3f4',
+        sand: '#ffffff',
+        rosegold: '#f7b7d2',
         gold: '#c2a06b',
       },
       fontFamily: {
@@ -34,9 +34,9 @@ const config: Config = {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 10px 40px -18px rgba(42, 8, 23, 0.25)',
-        card: '0 2px 18px -8px rgba(42, 8, 23, 0.18)',
-        lift: '0 22px 50px -22px rgba(42, 8, 23, 0.4)',
+        soft: '0 10px 40px -18px rgba(36, 19, 29, 0.25)',
+        card: '0 2px 18px -8px rgba(36, 19, 29, 0.18)',
+        lift: '0 22px 50px -22px rgba(36, 19, 29, 0.4)',
       },
       borderRadius: {
         '4xl': '2rem',
@@ -45,6 +45,10 @@ const config: Config = {
         'fade-in': {
           from: { opacity: '0' },
           to: { opacity: '1' },
+        },
+        'page-in': {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
         },
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(14px)' },
@@ -65,6 +69,7 @@ const config: Config = {
       },
       animation: {
         'fade-in': 'fade-in 0.35s ease-out both',
+        'page-in': 'page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-up': 'fade-up 0.5s ease-out both',
         'slide-in-right': 'slide-in-right 0.3s ease-out both',
         'soft-pulse': 'soft-pulse 1.6s ease-in-out infinite',

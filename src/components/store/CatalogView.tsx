@@ -296,7 +296,7 @@ export function CatalogView({
                   aria-current={item === result.page ? 'page' : undefined}
                   className={
                     item === result.page
-                      ? 'flex h-9 w-9 items-center justify-center rounded-full bg-wine-800 text-sm font-bold text-white'
+                      ? 'flex h-9 w-9 items-center justify-center rounded-full bg-wine-700 text-sm font-bold text-white'
                       : 'flex h-9 w-9 items-center justify-center rounded-full border border-wine-900/10 bg-white text-sm text-ink-soft transition hover:border-wine-300 hover:text-wine-800'
                   }
                 >

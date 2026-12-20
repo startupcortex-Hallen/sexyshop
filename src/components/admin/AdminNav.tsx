@@ -46,7 +46,7 @@ export function AdminNav({ variant = 'desktop' }: { variant?: 'desktop' | 'mobil
   const linkClass = (href: string) =>
     cn(
       'flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-      isActive(href) ? 'bg-wine-800 text-white shadow-sm' : 'text-ink-soft hover:bg-wine-50 hover:text-wine-800',
+      isActive(href) ? 'bg-wine-700 text-white shadow-sm' : 'text-ink-soft hover:bg-wine-50 hover:text-wine-800',
     );
 
   if (variant === 'mobile') {

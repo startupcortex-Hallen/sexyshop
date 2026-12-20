@@ -24,7 +24,7 @@ export function FavoriteButton({ item, className, withLabel = false }: { item: F
         toast(added ? 'Adicionado aos favoritos.' : 'Removido dos favoritos.', 'info');
       }}
       className={cn(
-        withLabel ? cn('btn-outline', className) : cn('flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-ink-soft shadow-sm backdrop-blur transition hover:text-wine-700', className),
+        withLabel ? cn('btn-outline', className) : cn('flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-ink-soft shadow-sm backdrop-blur transition hover:text-wine-700 active:scale-95', className),
       )}
     >
       <Heart className={cn('h-4 w-4', active && 'fill-wine-700 text-wine-700')} aria-hidden />
@@ -52,7 +52,7 @@ export function CompareButton({ item, className, withLabel = false }: { item: Co
         else toast('Você pode comparar até 4 produtos. Remova um para adicionar outro.', 'error');
       }}
       className={cn(
-        withLabel ? cn('btn-outline', className) : cn('flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-ink-soft shadow-sm backdrop-blur transition hover:text-wine-700', className),
+        withLabel ? cn('btn-outline', className) : cn('flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-ink-soft shadow-sm backdrop-blur transition hover:text-wine-700 active:scale-95', className),
       )}
     >
       <Scale className={cn('h-4 w-4', active && 'text-wine-700')} aria-hidden />

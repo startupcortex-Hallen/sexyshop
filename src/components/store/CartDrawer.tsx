@@ -49,7 +49,7 @@ export function CartDrawer({ freeShippingThreshold }: CartDrawerProps) {
 
   return (
     <div className="fixed inset-0 z-[110] flex justify-end" role="dialog" aria-modal="true" aria-label="Carrinho de compras">
-      <button type="button" aria-label="Fechar carrinho" onClick={closeDrawer} className="absolute inset-0 bg-ink/50 backdrop-blur-[2px] animate-fade-in" />
+      <button type="button" aria-label="Fechar carrinho" onClick={closeDrawer} className="absolute inset-0 bg-wine-950/50 backdrop-blur-[2px] animate-fade-in" />
       <aside className="relative flex h-full w-full max-w-md flex-col bg-cream shadow-2xl animate-slide-in-right">
         <header className="flex items-center justify-between border-b border-wine-900/5 bg-white px-5 py-4">
           <div className="flex items-center gap-2">

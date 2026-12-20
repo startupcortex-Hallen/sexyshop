@@ -25,7 +25,7 @@ export const ORDER_STATUS_TONES: Record<OrderStatus, string> = {
   pending: 'bg-amber-50 text-amber-800 border-amber-200',
   paid: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   processing: 'bg-sky-50 text-sky-800 border-sky-200',
-  shipped: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+  shipped: 'bg-wine-50 text-wine-800 border-wine-200',
   delivered: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   canceled: 'bg-stone-100 text-stone-600 border-stone-200',
   refunded: 'bg-rose-50 text-rose-800 border-rose-200',

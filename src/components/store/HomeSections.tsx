@@ -11,10 +11,10 @@ import {
   Truck,
 } from 'lucide-react';
 import type { HomeData } from '@/lib/queries';
-import type { BannerRow, HomepageSectionRow } from '@/lib/types';
+import type { BannerRow, HomepageSectionRow, ProductCardData } from '@/lib/types';
 import { SmartImage } from '@/components/ui/SmartImage';
-import { HeroCarousel } from './HeroCarousel';
 import { NewsletterForm } from './NewsletterForm';
+import { ProductCarousel } from './ProductCarousel';
 import { ProductSection } from './ProductSection';
 
 const BENEFIT_ICONS: Record<string, typeof ShieldCheck> = {
@@ -90,16 +90,39 @@ function SecondaryBanner({ banner }: { banner: BannerRow }) {
 }
 
 export function HomeSections({ data }: { data: HomeData }) {
-  const { snapshot, heroBanners, secondaryBanners, offers, featured, bestSellers, newArrivals, kits, recommended } = data;
+  const { snapshot, secondaryBanners, offers, featured, bestSellers, newArrivals, kits, recommended } = data;
   const { sections, categories } = snapshot;
   const featuredCategories = categories.filter((c) => c.is_featured);
+
+  const heroProducts: ProductCardData[] = [];
+  const seenHero = new Set<string>();
+  for (const group of [featured, offers, bestSellers, newArrivals, recommended]) {
+    for (const product of group) {
+      if (heroProducts.length >= 12) break;
+      if (product.stockQuantity > 0 && !seenHero.has(product.id)) {
+        seenHero.add(product.id);
+        heroProducts.push(product);
+      }
+    }
+  }
 
   const renderSection = (section: HomepageSectionRow) => {
     const config = (section.config ?? {}) as Record<string, any>;
 
     switch (section.section_key) {
       case 'hero':
-        return heroBanners.length > 0 ? <HeroCarousel key={section.id} banners={heroBanners} /> : null;
+        return heroProducts.length > 0 ? (
+          <ProductCarousel
+            key={section.id}
+            eyebrow="Nossa vitrine"
+            title={section.title ?? 'Destaques'}
+            subtitle={section.subtitle}
+            href="/produtos"
+            linkLabel="Ver catálogo completo"
+            products={heroProducts}
+            headingLevel="h1"
+          />
+        ) : null;
 
       case 'benefits': {
         const items: any[] = Array.isArray(config.items) ? config.items : [];
@@ -110,8 +133,8 @@ export function HomeSections({ data }: { data: HomeData }) {
               {items.map((item, i) => {
                 const Icon = iconFor(item.icon);
                 return (
-                  <div key={i} className="flex items-center gap-3 rounded-2xl border border-wine-900/5 bg-white/85 px-4 py-3.5 shadow-sm">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blush text-wine-700">
+                  <div key={i} className="group flex items-center gap-3 rounded-2xl border border-wine-900/5 bg-white/85 px-4 py-3.5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-wine-200 hover:bg-white hover:shadow-card motion-reduce:transform-none motion-reduce:transition-none">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blush text-wine-700 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <div>
@@ -260,8 +283,8 @@ export function HomeSections({ data }: { data: HomeData }) {
                 {items.map((item, i) => {
                   const Icon = icons[i % icons.length];
                   return (
-                    <div key={i} className="rounded-2xl border border-white bg-white/85 p-5 shadow-sm backdrop-blur">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-wine-800 text-white">
+                    <div key={i} className="group rounded-2xl border border-white bg-white/85 p-5 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:shadow-card motion-reduce:transform-none motion-reduce:transition-none">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-wine-800 text-white transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none">
                         <Icon className="h-5 w-5" aria-hidden />
                       </span>
                       <h3 className="mt-3.5 font-display text-lg text-ink">{item.title}</h3>

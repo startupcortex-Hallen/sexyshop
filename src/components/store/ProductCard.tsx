@@ -60,7 +60,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   const canQuickAdd = product.stockQuantity > 0 && product.variantCount <= 1 && Boolean(product.defaultVariantId);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-wine-900/5 bg-white p-3 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-wine-900/5 bg-white p-3 shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-wine-200 hover:shadow-lift active:translate-y-0 active:scale-[0.995] motion-reduce:transform-none motion-reduce:transition-none">
       <div className="relative aspect-square overflow-hidden rounded-2xl bg-blush">
         <Link href={`/produto/${product.slug}`} className="absolute inset-0 block" aria-label={product.name}>
           <SmartImage
@@ -68,7 +68,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             alt={product.imageAlt}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none"
           />
         </Link>
         <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex flex-col items-start gap-1.5">
@@ -107,7 +107,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               Ver opções
             </Link>
           ) : (
-            <span className="flex h-9 flex-1 items-center justify-center rounded-full bg-stone-100 text-xs font-semibold text-stone-500">
+            <span className="flex h-9 flex-1 items-center justify-center rounded-full bg-stone-100 text-xs font-semibold text-stone-600">
               Esgotado
             </span>
           )}

@@ -8,7 +8,8 @@ import { CartQuoteSync } from '@/components/store/CartQuoteSync';
 import { CookieConsent } from '@/components/store/CookieConsent';
 import { Footer } from '@/components/store/Footer';
 import { Header } from '@/components/store/Header';
-import { BottomNav } from '@/components/store/HeaderClient';
+import { FloatingBottomNav } from '@/components/store/FloatingBottomNav';
+import { PageTransition } from '@/components/store/PageTransition';
 import { ToastViewport } from '@/components/store/ToastViewport';
 import { WhatsAppButton } from '@/components/store/WhatsAppButton';
 import { getSettings } from '@/lib/settings';
@@ -71,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#431026',
+  themeColor: '#24131d',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -82,10 +83,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="pt-BR" className={`${display.variable} ${sans.variable}`}>
-      <body className="flex min-h-screen flex-col pb-16 md:pb-0">
+      <body className="flex min-h-screen flex-col pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] md:pb-0">
         <AgeGate enabled={Boolean(settings.age_gate_enabled)} storeName={settings.store_name} tagline={settings.tagline} />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
         <CartDrawer freeShippingThreshold={Number(settings.free_shipping_threshold) || 0} />
         <CartQuoteSync />
@@ -93,7 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CookieConsent />
         <Analytics gaId={settings.ga_measurement_id} pixelId={settings.meta_pixel_id} />
         <WhatsAppButton whatsapp={settings.whatsapp} />
-        <BottomNav />
+        <FloatingBottomNav />
       </body>
     </html>
   );

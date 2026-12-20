@@ -50,7 +50,7 @@ export default async function AdminAuditPage() {
                     <td className="px-4 py-3 text-xs">
                       <details>
                         <summary className="cursor-pointer text-wine-800">Ver JSON</summary>
-                        <pre className="mt-1.5 max-h-56 max-w-md overflow-auto rounded-xl bg-ink p-3 text-[10px] leading-relaxed text-blush/90">{JSON.stringify(log.details, null, 2)}</pre>
+                        <pre className="mt-1.5 max-h-56 max-w-md overflow-auto rounded-xl bg-wine-950 p-3 text-[10px] leading-relaxed text-blush/90">{JSON.stringify(log.details, null, 2)}</pre>
                       </details>
                     </td>
                   </tr>

@@ -143,7 +143,7 @@ export function SearchBox({ className, placeholder = 'Buscar gel, vibrador, ling
           aria-label="Buscar produtos"
           autoComplete="off"
           autoFocus={autoFocus}
-          className="h-11 w-full rounded-full border border-wine-900/10 bg-white pl-10 pr-20 text-sm text-ink shadow-sm outline-none transition placeholder:text-ink-muted/70 focus:border-wine-300 focus:ring-4 focus:ring-wine-100"
+          className="h-11 w-full rounded-full border border-wine-900/10 bg-white pl-10 pr-20 text-sm text-ink shadow-sm outline-none transition placeholder:text-ink-muted focus:border-wine-300 focus:ring-4 focus:ring-wine-100"
         />
         {query && (
           <button
@@ -160,7 +160,7 @@ export function SearchBox({ className, placeholder = 'Buscar gel, vibrador, ling
         )}
         <button
           type="submit"
-          className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-wine-800 px-4 text-xs font-semibold text-white transition hover:bg-wine-700"
+          className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-wine-500 px-4 text-xs font-semibold text-white transition hover:bg-wine-700"
         >
           Buscar
         </button>

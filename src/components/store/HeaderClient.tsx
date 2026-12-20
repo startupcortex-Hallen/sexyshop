@@ -1,14 +1,39 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { Heart, Home, Menu, Scale, Search, ShoppingBag, User, X } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Heart, Menu, Scale, ShoppingBag, User, X } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 import { useFavoritesStore } from '@/lib/favorites-store';
 import { useCompareStore } from '@/lib/compare-store';
 import { FOOTER_PAGES } from '@/lib/content/pages';
 import { cn } from '@/lib/utils';
 import { SearchBox } from './SearchBox';
+
+export function StickyHeader({ children }: { children: ReactNode }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <header
+      data-scrolled={scrolled ? 'true' : 'false'}
+      className={cn(
+        'group sticky top-0 z-40 border-b backdrop-blur-lg transition-[background-color,border-color,box-shadow] duration-300',
+        scrolled
+          ? 'border-wine-950/20 bg-white shadow-[0_10px_30px_-24px_rgba(36,19,29,0.55)]'
+          : 'border-wine-900/5 bg-cream/92',
+      )}
+    >
+      {children}
+    </header>
+  );
+}
 
 function CountBadge({ count }: { count: number }) {
   if (count <= 0) return null;
@@ -87,7 +112,7 @@ export function MobileMenu({ categories, isLoggedIn }: MobileMenuProps) {
       </button>
       {open && (
         <div className="fixed inset-0 z-[115] md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button type="button" aria-label="Fechar menu" onClick={close} className="absolute inset-0 bg-ink/50 backdrop-blur-[2px] animate-fade-in" />
+          <button type="button" aria-label="Fechar menu" onClick={close} className="absolute inset-0 bg-wine-950/50 backdrop-blur-[2px] animate-fade-in" />
           <div className="absolute inset-y-0 left-0 flex w-[86vw] max-w-sm flex-col bg-cream shadow-2xl animate-fade-in">
             <div className="flex items-center justify-between border-b border-wine-900/5 bg-white px-5 py-4">
               <span className="font-display text-xl text-wine-900">Menu</span>
@@ -142,42 +167,4 @@ export function MobileMenu({ categories, isLoggedIn }: MobileMenuProps) {
   );
 }
 
-export function BottomNav() {
-  const items = useCartStore((s) => s.items);
-  const hydrated = useCartStore((s) => s.hydrated);
-  const openDrawer = useCartStore((s) => s.openDrawer);
-  const favorites = useFavoritesStore((s) => s.items);
-  const favHydrated = useFavoritesStore((s) => s.hydrated);
-  const count = hydrated ? items.reduce((t, i) => t + i.quantity, 0) : 0;
 
-  const base = 'relative flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold';
-
-  return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-wine-900/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg md:hidden" aria-label="Navegação rápida">
-      <div className="flex items-stretch">
-        <Link href="/" className={cn(base, 'text-ink-soft')}>
-          <Home className="h-5 w-5" />
-          Início
-        </Link>
-        <Link href="/produtos" className={cn(base, 'text-ink-soft')}>
-          <Search className="h-5 w-5" />
-          Produtos
-        </Link>
-        <Link href="/favoritos" className={cn(base, 'text-ink-soft')}>
-          <span className="relative">
-            <Heart className="h-5 w-5" />
-            {favHydrated && favorites.length > 0 && <CountBadge count={favorites.length} />}
-          </span>
-          Favoritos
-        </Link>
-        <button type="button" onClick={openDrawer} className={cn(base, 'text-wine-800')}>
-          <span className="relative">
-            <ShoppingBag className="h-5 w-5" />
-            {count > 0 && <CountBadge count={count} />}
-          </span>
-          Carrinho
-        </button>
-      </div>
-    </nav>
-  );
-}

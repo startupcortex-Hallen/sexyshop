@@ -68,7 +68,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             href={buildHref(tab.value)}
             className={cn(
               'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition',
-              statusFilter === tab.value ? 'border-wine-800 bg-wine-800 text-white' : 'border-wine-900/10 bg-white text-ink-soft hover:border-wine-300 hover:text-wine-800',
+              statusFilter === tab.value ? 'border-wine-700 bg-wine-700 text-white' : 'border-wine-900/10 bg-white text-ink-soft hover:border-wine-300 hover:text-wine-800',
             )}
           >
             {tab.label}

@@ -44,7 +44,7 @@ export function AuthForms({ next, initialNotice }: { next: string; initialNotice
             role="tab"
             aria-selected={mode === 'login'}
             onClick={() => setMode('login')}
-            className={cn('rounded-full px-4 py-2.5 text-sm font-semibold transition', mode === 'login' ? 'bg-wine-800 text-white shadow-sm' : 'text-ink-soft hover:text-wine-800')}
+            className={cn('rounded-full px-4 py-2.5 text-sm font-semibold transition', mode === 'login' ? 'bg-wine-700 text-white shadow-sm' : 'text-ink-soft hover:text-wine-800')}
           >
             Entrar
           </button>
@@ -53,7 +53,7 @@ export function AuthForms({ next, initialNotice }: { next: string; initialNotice
             role="tab"
             aria-selected={mode === 'signup'}
             onClick={() => setMode('signup')}
-            className={cn('rounded-full px-4 py-2.5 text-sm font-semibold transition', mode === 'signup' ? 'bg-wine-800 text-white shadow-sm' : 'text-ink-soft hover:text-wine-800')}
+            className={cn('rounded-full px-4 py-2.5 text-sm font-semibold transition', mode === 'signup' ? 'bg-wine-700 text-white shadow-sm' : 'text-ink-soft hover:text-wine-800')}
           >
             Criar conta
           </button>

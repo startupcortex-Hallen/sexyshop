@@ -3,7 +3,7 @@ import { getSessionUser } from '@/lib/auth';
 import { getNavCategories } from '@/lib/queries';
 import { getSettings } from '@/lib/settings';
 import { SmartImage } from '@/components/ui/SmartImage';
-import { HeaderActions, MobileMenu } from './HeaderClient';
+import { HeaderActions, MobileMenu, StickyHeader } from './HeaderClient';
 import { SearchBox } from './SearchBox';
 
 export async function Header() {
@@ -19,7 +19,7 @@ export async function Header() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-wine-900/5 bg-cream/92 backdrop-blur-lg">
+      <StickyHeader>
         <div className="container-page flex h-16 items-center gap-2 sm:h-20 sm:gap-3">
           <MobileMenu categories={navCategories} isLoggedIn={isLoggedIn} />
 
@@ -48,7 +48,7 @@ export async function Header() {
           <SearchBox />
         </div>
 
-        <nav className="hidden border-t border-wine-900/5 md:block" aria-label="Categorias">
+        <nav className="hidden border-t border-wine-900/5 transition-colors duration-300 group-data-[scrolled=true]:border-wine-950/15 md:block" aria-label="Categorias">
           <div className="container-page no-scrollbar flex items-center gap-0.5 overflow-x-auto py-1.5 text-[13px] font-medium">
             <Link href="/produtos" className="whitespace-nowrap rounded-full px-3.5 py-2 text-wine-900 transition hover:bg-wine-50">
               Todos os produtos
@@ -70,7 +70,7 @@ export async function Header() {
             </Link>
           </div>
         </nav>
-      </header>
+      </StickyHeader>
     </>
   );
 }

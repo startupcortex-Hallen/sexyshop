@@ -132,7 +132,7 @@ export function ProductGallery({ images, productName, discountPercent }: Product
       )}
 
       {lightbox && (
-        <div className="fixed inset-0 z-[160] flex items-center justify-center bg-ink/95 p-4 animate-fade-in" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+        <div className="fixed inset-0 z-[160] flex items-center justify-center bg-wine-950/95 p-4 animate-fade-in" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
           <button type="button" aria-label="Fechar imagem ampliada" onClick={() => setLightbox(false)} className="absolute inset-0 cursor-zoom-out" />
           <button
             type="button"

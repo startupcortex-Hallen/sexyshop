@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Homepage' };
 
 const SECTION_INFO: Record<string, string> = {
-  hero: 'Carrossel principal com os banners da posição "hero". Edite os banners na página Banners.',
+  hero: 'Carrossel principal de produtos do catálogo (destaques, ofertas e novidades).',
   benefits: 'Faixa de benefícios com 4 itens (config.items: [{icon, title, text}]). Ícones: shield, truck, credit-card, message-circle, sparkles, badge-percent, headphones, heart.',
   categories: 'Grade de categorias com imagem (categorias marcadas com "Exibir na home").',
   secondary_banners: 'Cards de banners da posição "secundário". Edite na página Banners.',

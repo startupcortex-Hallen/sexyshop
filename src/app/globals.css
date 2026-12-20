@@ -4,13 +4,18 @@
 
 @layer base {
   :root {
-    --wine: #5e1532;
-    --ink: #171114;
+    --wine: #e83e8c;
+    --ink: #292329;
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -57,15 +62,15 @@
   }
 
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply btn bg-wine-800 px-6 py-3 text-white shadow-soft hover:bg-wine-700 active:scale-[0.98];
+    @apply btn bg-wine-500 px-6 py-3 text-white shadow-soft hover:bg-wine-700 active:scale-[0.98];
   }
 
   .btn-dark {
-    @apply btn bg-ink px-6 py-3 text-white hover:bg-ink-soft active:scale-[0.98];
+    @apply btn bg-wine-950 px-6 py-3 text-white hover:bg-wine-900 active:scale-[0.98];
   }
 
   .btn-outline {
@@ -93,7 +98,7 @@
   }
 
   .input {
-    @apply w-full rounded-xl border border-wine-900/10 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-wine-400 focus:ring-4 focus:ring-wine-100 disabled:bg-stone-50 disabled:text-ink-muted;
+    @apply w-full rounded-xl border border-wine-900/10 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-muted focus:border-wine-400 focus:ring-4 focus:ring-wine-100 disabled:bg-stone-50 disabled:text-ink-muted;
   }
 
   .textarea {
@@ -102,7 +107,7 @@
 
   .select {
     @apply input appearance-none pr-10;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236f6267' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236f636a' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.9rem center;
     background-size: 16px;
@@ -129,7 +134,7 @@
   }
 
   .badge-dark {
-    @apply badge bg-ink text-white;
+    @apply badge bg-wine-950 text-white;
   }
 
   .badge-success {
@@ -189,14 +194,70 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #f6efe9;
+    background: #f5f3f4;
   }
   ::-webkit-scrollbar-thumb {
-    background: #d6bfb3;
+    background: #f7b7d2;
     border-radius: 999px;
-    border: 2px solid #f6efe9;
+    border: 2px solid #f5f3f4;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #b89a8c;
+    background: #e83e8c;
+  }
+}
+
+/* Estados de carregamento (imagens e skeletons) */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.img-shimmer {
+  background: linear-gradient(110deg, #fce4ec 8%, #fad6e5 18%, #fce4ec 33%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: #fce4ec;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  animation: skeleton-sweep 1.5s ease-in-out infinite;
+}
+
+/* Acessibilidade: respeita preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

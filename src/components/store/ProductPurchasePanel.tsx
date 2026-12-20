@@ -224,7 +224,7 @@ export function ProductPurchasePanel({
                   className={cn(
                     'rounded-full border px-4 py-2 text-sm font-medium transition',
                     isActive
-                      ? 'border-wine-800 bg-wine-800 text-white shadow-sm'
+                      ? 'border-wine-700 bg-wine-700 text-white shadow-sm'
                       : 'border-wine-900/15 bg-white text-ink-soft hover:border-wine-300 hover:text-wine-800',
                     isOut && 'cursor-not-allowed border-dashed text-ink-muted/50 line-through opacity-60',
                   )}

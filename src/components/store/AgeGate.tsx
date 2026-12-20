@@ -71,7 +71,7 @@ export function AgeGate({ enabled, storeName, tagline }: AgeGateProps) {
             Sou menor de 18 anos — sair
           </a>
         </div>
-        <p className="mt-5 text-[11px] text-blush/50">{storeName} · Conteúdo adulto com discrição e responsabilidade.</p>
+        <p className="mt-5 text-[11px] text-blush/65">{storeName} · Conteúdo adulto com discrição e responsabilidade.</p>
       </div>
     </div>
   );
